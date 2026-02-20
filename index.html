@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade | Advanced Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h2><span class="highlight">Trade</span></h2>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🚀</span> Trending
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💼</span> Portfolio
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📰</span> News
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <h4>User</h4>
+                    <span>Pro Member</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search assets...">
+                </div>
+                <div class="top-actions">
+                    <button id="refreshBtn" class="action-btn">↻</button>
+                    <button class="action-btn">🔔</button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div id="content-area">
+
+                <!-- 1. DASHBOARD VIEW (Default) -->
+                <div id="view-dashboard" class="view-section active">
+                    <div class="dashboard-grid">
+                        <!-- Chart Section -->
+                        <section class="chart-section glass-panel">
+                            <div class="chart-header">
+                                <div class="coin-info-header">
+                                    <img id="selectedIcon" src="" alt="" style="display:none;">
+                                    <h2 id="selectedCoinName">Select a Coin</h2>
+                                    <span id="selectedCoinPrice" class="highlight-price"></span>
+                                </div>
+                                <div class="time-filters">
+                                    <button class="time-btn active" data-days="1">24H</button>
+                                    <button class="time-btn" data-days="7">7D</button>
+                                    <button class="time-btn" data-days="30">30D</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="priceChart"></canvas>
+                            </div>
+                        </section>
+
+                        <!-- Market Overview -->
+                        <section class="market-list-section glass-panel">
+                            <h3>Market Overview</h3>
+                            <div class="table-header">
+                                <span>Asset</span>
+                                <span>Price</span>
+                                <span>24h %</span>
+                            </div>
+                            <div id="crypto-list" class="crypto-list-scroll">
+                                <div class="loader"></div>
+                            </div>
+                        </section>
+
+                        <!-- Details Cards -->
+                        <section class="details-grid">
+                            <div class="stat-card glass-panel">
+                                <h4>Market Cap</h4>
+                                <span id="detailMktCap">-</span>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <h4>24h Volume</h4>
+                                <span id="detailVol">-</span>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <h4>High 24h</h4>
+                                <span id="detailHigh" class="success">-</span>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <h4>Low 24h</h4>
+                                <span id="detailLow" class="danger">-</span>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 2. TRENDING VIEW -->
+                <div id="view-trending" class="view-section" style="display: none;">
+                    <div class="glass-panel full-panel">
+                        <h2>🚀 Trending Coins (Top 7)</h2>
+                        <div id="trending-list" class="trending-grid">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. PORTFOLIO VIEW -->
+                <div id="view-portfolio" class="view-section" style="display: none;">
+                    <div class="glass-panel full-panel">
+                        <h2>💼 My Portfolio</h2>
+                        <div class="portfolio-summary">
+                            <div class="p-card">
+                                <span>Total Balance</span>
+                                <h3>$12,450.00</h3>
+                            </div>
+                            <div class="p-card">
+                                <span>24h Profit</span>
+                                <h3 class="success">+$450.20</h3>
+                            </div>
+                        </div>
+                        <div class="portfolio-table-wrapper">
+                            <table class="simple-table">
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Balance</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Bitcoin (BTC)</td>
+                                        <td>0.15 BTC</td>
+                                        <td>$9,450.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ethereum (ETH)</td>
+                                        <td>1.2 ETH</td>
+                                        <td>$3,000.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="add-coin-btn">
+                                <button class="action-btn" style="width: 100%; margin-top: 1rem;">+ Add Asset
+                                    (Demo)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. NEWS VIEW -->
+                <div id="view-news" class="view-section" style="display: none;">
+                    <div class="glass-panel full-panel">
+                        <h2>📰 Crypto News</h2>
+                        <div class="news-list">
+                            <div class="news-item">
+                                <h4>Bitcoin hits new all-time high amidst institutional adoption</h4>
+                                <p>The leading cryptocurrency has shattered expectations...</p>
+                                <span class="news-date">2 hours ago</span>
+                            </div>
+                            <div class="news-item">
+                                <h4>Ethereum 2.0 upgrade scheduled for next month</h4>
+                                <p>Developers have confirmed the final testnet launch...</p>
+                                <span class="news-date">5 hours ago</span>
+                            </div>
+                            <div class="news-item">
+                                <h4>Regulatory framework discussions heat up in Europe</h4>
+                                <p>EU lawmakers are proposing new guidelines for DeFi...</p>
+                                <span class="news-date">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. SETTINGS VIEW -->
+                <div id="view-settings" class="view-section" style="display: none;">
+                    <div class="glass-panel full-panel">
+                        <h2>⚙️ Settings</h2>
+                        <div class="settings-group">
+                            <label>Currency</label>
+                            <select class="styled-select">
+                                <option>USD ($)</option>
+                                <option>EUR (€)</option>
+                                <option>INR (₹)</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Theme</label>
+                            <select class="styled-select">
+                                <option>Dark Cyber</option>
+                                <option>Light Glass</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Notifications</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
